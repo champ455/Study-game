@@ -10,7 +10,7 @@ export async function login(formData: FormData) {
   // Map username to a fake email for Supabase Auth
   const username = formData.get('username') as string
   const password = formData.get('password') as string
-  const email = `${username.toLowerCase().trim()}@studyrace.local`
+  const email = `${username.toLowerCase().replace(/\s+/g, '')}@studyrace.local`
 
   const { error } = await supabase.auth.signInWithPassword({
     email,
